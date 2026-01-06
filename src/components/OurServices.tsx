@@ -1,0 +1,133 @@
+import React from 'react';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { Navigation, Pagination } from 'swiper/modules';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+
+// Images
+import weightLoss from "../assets/aweight_loss.webp";
+import longevity from "../assets/longivity.jpg";
+import sexualHealth from "../assets/sexual-health.jpg"; // Using performance solutions for Sexual Health
+import hairLoss from "../assets/HairLoss.jpg";
+import beauty from "../assets/Skincare.jpg";
+import lifestyle from "../assets/lifestyle.jpg";
+
+// Import Swiper styles
+import 'swiper/css';
+import 'swiper/css/pagination';
+
+const services = [
+  {
+    title: "WEIGHT LOSS",
+    image: weightLoss,
+  },
+  {
+    title: "LONGEVITY & ANTI-AGING",
+    image: longevity,
+  },
+  {
+    title: "SEXUAL HEALTH",
+    image: sexualHealth,
+  },
+  {
+    title: "HAIR LOSS",
+    image: hairLoss,
+  },
+  {
+    title: "BEAUTY",
+    image: beauty,
+  },
+  {
+    title: "LIFESTYLE",
+    image: lifestyle,
+  }
+];
+
+export const OurServices = () => {
+  return (
+    <section className="bg-black text-white py-24 px-6 relative overflow-hidden md:pt-40">
+      {/* Decorative Yellow Lines (Background) */}
+      <div className="absolute inset-0 pointer-events-none opacity-40">
+        <svg className="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d="M-10 80 L30 20 M70 100 L110 40" stroke="#e5ff00" strokeWidth="0.1" fill="none" />
+        </svg>
+      </div>
+
+      <div className="container mx-auto relative z-10 px-0 md:px-[2rem]">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <span className="text-[#e5ff00] text-xs font-black tracking-[0.3em] uppercase mb-4 block">
+            OUR SERVICES
+          </span>
+          <h2 className="text-4xl md:text-[80px] md:leading-[90px] font-extrabold leading-tight max-w-3xl mx-auto mb-6">
+          CARE DESIGNED AROUND YOU
+
+          </h2>
+          <p className="text-white/60 text-2xl md:text-[24px] font-bold  leading-relaxed">
+          Prescription treatments guided by licensed healthcare professionals          </p>
+        </div>
+
+        {/* Unified Swiper Slider for Mobile and Desktop */}
+        <div>
+          <Swiper
+            modules={[Navigation, Pagination]}
+            spaceBetween={16}
+            slidesPerView={1.2}
+            navigation={{
+              prevEl: '.best-prev',
+              nextEl: '.best-next',
+            }}
+            pagination={{
+              type: 'progressbar',
+              el: '.best-pagination3',
+            }}
+            breakpoints={{
+              640: { slidesPerView: 2 },
+              1024: { slidesPerView: 4 }, // 4 items visible on desktop
+            }}
+            className=""
+          >
+            {services.map((service, index) => (
+              <SwiperSlide key={index}>
+                <ServiceCard service={service} />
+              </SwiperSlide>
+            ))}
+
+            <div className="flex items-center gap-6 w-[180px] mt-6">
+              <button className="best-prev text-gray-500 hover:text-white">
+                <ChevronLeft size={28} />
+              </button>
+
+              <div className="flex-1 h-[2.5px] bg-gray-400 relative min-w-[80px]">
+                <div className="best-pagination3 absolute top-0 left-0 h-full bg-gray-500 transition-all duration-300 [&_.swiper-pagination-progressbar-fill]:bg-white" />
+              </div>
+
+              <button className="best-next text-gray-500 hover:text-white">
+                <ChevronRight size={28} />
+              </button>
+            </div>
+          </Swiper>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// Reusable Card Component
+const ServiceCard = ({ service }) => (
+  <div className="relative aspect-[3/4] rounded-xl overflow-hidden group bg-[#111] border border-white/5">
+    {/* Dark Overlaid Background Image */}
+    <img
+      src={service.image}
+      alt={service.title}
+      className="absolute inset-0 w-full h-full object-cover  group-hover:scale-110 group-hover:opacity-60 transition-all duration-700"
+    />
+    <div className="absolute inset-0 bg-black/40" />
+
+    {/* Content */}
+    <div className="absolute inset-0 p-4 md:p-8 flex flex-col justify-start">
+      <h3 className="text-xl font-black leading-tight tracking-tight mb-auto max-w-[150px]">
+        {service.title}
+      </h3>
+    </div>
+  </div>
+);
